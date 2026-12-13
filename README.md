@@ -3,13 +3,13 @@
 A Flutter app that walks through one complete food-ordering flow — browse restaurants, pick dishes, manage the cart, check out and get an order confirmation — built to show clean **BLoC** state management, SOLID structure and unit-tested business logic.
 
 <!-- live:start -->
-[![Live demo](https://img.shields.io/badge/Live%20demo-sumitdendage--food--order.netlify.app-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://sumitdendage-food-order.netlify.app)
+[![Live demo](https://img.shields.io/badge/Live%20demo-sumitdendage--projects.netlify.app%2Ffood--order-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://sumitdendage-projects.netlify.app/food-order/)
 [![CI](https://github.com/SumitDendage/food_order_app-project/actions/workflows/ci.yml/badge.svg)](https://github.com/SumitDendage/food_order_app-project/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Live demo: [sumitdendage-food-order.netlify.app](https://sumitdendage-food-order.netlify.app)**
+**Live demo: [sumitdendage-projects.netlify.app/food-order](https://sumitdendage-projects.netlify.app/food-order/)**
 
-[![Screenshot of the live site](docs/screenshot.jpg)](https://sumitdendage-food-order.netlify.app)
+[![Screenshot of the live site](docs/screenshot.jpg)](https://sumitdendage-projects.netlify.app/food-order/)
 <!-- live:end -->
 
 ![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)
