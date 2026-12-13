@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../bloc/order_bloc.dart';
-import '../models/menu_item.dart';
 import '../models/order.dart';
+import '../widgets/simple_error_widget.dart';
 
 class FlowScreen extends StatelessWidget {
-  const FlowScreen({Key? key}) : super(key: key);
+  const FlowScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +16,10 @@ class FlowScreen extends StatelessWidget {
             return Center(child: CircularProgressIndicator());
           }
           if (state.error != null) {
-            return Center(child: Text('Error: ${state.error}'));
+            return SimpleErrorWidget(
+              message: 'Something went wrong: ${state.error}',
+              onRetry: () => context.read<OrderBloc>().add(LoadRestaurants()),
+            );
           }
           // if no restaurant selected show list
           if (state.selectedRestaurant == null) {
@@ -38,7 +41,7 @@ class FlowScreen extends StatelessWidget {
       children: [
         Padding(
           padding: EdgeInsets.all(20),
-          child: Text('Nearby Restaurants', style: Theme.of(context).textTheme.headline5),
+          child: Text('Nearby Restaurants', style: Theme.of(context).textTheme.headlineSmall),
         ),
         Expanded(
           child: ListView.separated(
@@ -71,8 +74,8 @@ class FlowScreen extends StatelessWidget {
               BackButton(onPressed: () => context.read<OrderBloc>().add(ResetOrder())),
               SizedBox(width: 8),
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(r.name, style: Theme.of(context).textTheme.headline6),
-                Text(r.description, style: Theme.of(context).textTheme.caption),
+                Text(r.name, style: Theme.of(context).textTheme.titleLarge),
+                Text(r.description, style: Theme.of(context).textTheme.bodySmall),
               ])
             ],
           ),
@@ -82,7 +85,7 @@ class FlowScreen extends StatelessWidget {
             children: [
               Padding(
                 padding: EdgeInsets.all(12),
-                child: Text('Menu', style: Theme.of(context).textTheme.subtitle1),
+                child: Text('Menu', style: Theme.of(context).textTheme.titleMedium),
               ),
               ...r.menu.map((m) => ListTile(
                 title: Text(m.name),
@@ -101,7 +104,7 @@ class FlowScreen extends StatelessWidget {
               Divider(),
               Padding(
                 padding: EdgeInsets.all(12),
-                child: Text('Cart', style: Theme.of(context).textTheme.subtitle1),
+                child: Text('Cart', style: Theme.of(context).textTheme.titleMedium),
               ),
               if (state.order.items.isEmpty)
                 Padding(padding: EdgeInsets.all(16), child: Text('Your cart is empty — add items to continue.')),
@@ -109,10 +112,15 @@ class FlowScreen extends StatelessWidget {
                 title: Text(oi.item.name),
                 subtitle: Text('Qty: ${oi.qty}'),
                 trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-                  Text('\$${(oi.item.price * oi.qty).toStringAsFixed(2)}'),
+                  Text('\$${oi.lineTotal.toStringAsFixed(2)}'),
                   IconButton(icon: Icon(Icons.remove_circle_outline), onPressed: () => context.read<OrderBloc>().add(RemoveItem(oi.item))),
                 ]),
               )),
+              if (state.order.items.isNotEmpty)
+                ListTile(
+                  title: Text('Total (${state.order.itemCount} items)', style: Theme.of(context).textTheme.titleMedium),
+                  trailing: Text('\$${state.order.total.toStringAsFixed(2)}', style: Theme.of(context).textTheme.titleMedium),
+                ),
               SizedBox(height: 12),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 12),
@@ -137,13 +145,13 @@ class FlowScreen extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.all(16),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Text('Checkout', style: Theme.of(ctx).textTheme.headline6),
+            Text('Checkout', style: Theme.of(ctx).textTheme.titleLarge),
             SizedBox(height: 8),
             TextField(controller: addrCtl, decoration: InputDecoration(labelText: 'Delivery address')),
             SizedBox(height: 8),
             DropdownButtonFormField<String>(
-              value: payment,
-              items: ['Card', 'UPI', 'Cash'].map((p) => DropdownMenuItem(child: Text(p), value: p)).toList(),
+              initialValue: payment,
+              items: ['Card', 'UPI', 'Cash'].map((p) => DropdownMenuItem(value: p, child: Text(p))).toList(),
               onChanged: (v) { if (v!=null) payment = v; },
               decoration: InputDecoration(labelText: 'Payment'),
             ),
@@ -174,7 +182,7 @@ class FlowScreen extends StatelessWidget {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           Icon(Icons.check_circle_outline, size: 84, color: Colors.green),
           SizedBox(height: 12),
-          Text('Order Confirmed!', style: Theme.of(context).textTheme.headline6),
+          Text('Order Confirmed!', style: Theme.of(context).textTheme.titleLarge),
           SizedBox(height: 8),
           Text('Order ID: ${state.order.id}'),
           SizedBox(height: 16),

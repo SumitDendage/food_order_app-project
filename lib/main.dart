@@ -11,7 +11,7 @@ void main() {
 
 class MyApp extends StatelessWidget {
   final MockRepository repository;
-  const MyApp({required this.repository, Key? key}) : super(key: key);
+  const MyApp({required this.repository, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -20,12 +20,24 @@ class MyApp extends StatelessWidget {
       child: BlocProvider(
         create: (_) => OrderBloc(repository: repository)..add(LoadRestaurants()),
         child: MaterialApp(
-          title: 'Food Order Demo',
+          title: 'Food Order App',
+          debugShowCheckedModeBanner: false,
           theme: ThemeData(
-            primarySwatch: Colors.deepOrange,
+            colorSchemeSeed: Colors.deepOrange,
+            useMaterial3: true,
             visualDensity: VisualDensity.adaptivePlatformDensity,
           ),
-          home: FlowScreen(),
+          // Keep the phone-sized layout centred on wide (web / desktop) screens.
+          builder: (context, child) => ColoredBox(
+            color: const Color(0xFFEFE7E4),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 520),
+                child: Material(elevation: 2, child: child),
+              ),
+            ),
+          ),
+          home: const FlowScreen(),
         ),
       ),
     );

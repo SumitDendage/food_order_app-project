@@ -1,5 +1,4 @@
 import 'package:bloc/bloc.dart';
-import 'package:equatable/equatable.dart';
 import '../models/order.dart';
 import '../models/menu_item.dart';
 import '../models/restaurant.dart';

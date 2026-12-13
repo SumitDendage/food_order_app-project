@@ -1,0 +1,10 @@
+# Netlify serves the pre-built Flutter web bundle (build/web).
+# Build locally or in CI with:  flutter build web --release --no-web-resources-cdn
+[build]
+  publish = "build/web"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

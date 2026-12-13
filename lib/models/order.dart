@@ -8,6 +8,8 @@ class OrderItem extends Equatable {
   final int qty;
   const OrderItem({required this.item, required this.qty});
 
+  double get lineTotal => item.price * qty;
+
   @override
   List<Object?> get props => [item, qty];
 }
@@ -28,6 +30,9 @@ class Order extends Equatable {
     this.status = OrderStatus.selecting,
     this.errorMessage,
   });
+
+  int get itemCount => items.fold(0, (sum, it) => sum + it.qty);
+  double get total => items.fold(0.0, (sum, it) => sum + it.lineTotal);
 
   Order copyWith({
     String? id,
